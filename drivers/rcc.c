@@ -5,6 +5,7 @@
  */
 
 #include <drivers/rcc.h>
+#include "internal/ds.h"
 
 static void RCC_write_PLL_params(uint32_t M, uint32_t N, uint32_t P,
 				 uint32_t Q);

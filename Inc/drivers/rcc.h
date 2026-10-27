@@ -8,7 +8,6 @@
 #define RCC_H
 
 #include <stdint.h>
-#include "../../drivers/internal/ds.h"
 
 #define RCC_BASE 0x40023800
 
@@ -92,7 +91,16 @@
 // LSI frequency (in Hz)
 #define LSI_FRQ 32000
 
+// Peripherals
+typedef enum {
+	GPIOA_p, GPIOB_p, GPIOC_p, GPIOD_p, GPIOE_p, GPIOH_p, CRC_p, OTGFS_p,
+	TIM1_p, TIM2_p, TIM3_p, TIM4_p, TIM5_p, TIM9_p, TIM10_p, TIM11_p,
+	WWDG_p, SPI2_p, SPI3_p, USART1_p, USART2_p, USART6_p, I2C1_p, I2C2_p,
+	SDIO_p, SPI1_p, SPI4_p, DMA1_p, DMA2_p, PWR_p, SYSCFG_p, I2C3_p, ADC1_p
+} peripheral_t;
+
 // MCO pin (for clock out functionality)
+//
 typedef enum {
 	MCO1, MCO2
 } MCO_t;
