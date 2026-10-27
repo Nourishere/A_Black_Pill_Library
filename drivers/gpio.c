@@ -7,7 +7,7 @@
 #include <drivers/gpio.h>
 #include "internal/ds.h"
 
-static uint8_t GPIO_chk_inv(gpio_port port, gpio_pin pin);
+uint8_t GPIO_chk_inv(gpio_port port, gpio_pin pin);
 
 /*
  * GPIO lookup table
