@@ -40,7 +40,7 @@ static const gpio_reset_t gpio_reset_table[] = {
  */
 uint8_t GPIO_init(gpio_port port, gpio_pin pin, gpio_config_t *gpio)
 {
-	if (gpio == 0 || gpio->mode > GPIO_af7 || gpio->out_speed > GPIO_high
+	if (gpio == 0 || gpio->mode > GPIO_af15 || gpio->out_speed > GPIO_high
 	    || gpio->resistor_mode > GPIO_pull_down || gpio->out_type > GPIO_OD)
 		return 1;
 
@@ -71,9 +71,8 @@ uint8_t GPIO_init(gpio_port port, gpio_pin pin, gpio_config_t *gpio)
 		if (pin > GPIO_PIN7) {
 			reg->AFRH &= ~(0xF << (pin << 2));
 			reg->AFRH |=
-			    ((uint32_t) (gpio->mode - GPIO_af0) & 0x0F) << (pin
-									    <<
-									    2);
+			    ((uint32_t) (gpio->mode - GPIO_af0) & 0x0F) <<
+			    ((pin - GPIO_PIN8) << 2);
 		} else {
 			reg->AFRL &= ~(0xF << (pin << 2));
 			reg->AFRL |=
@@ -265,7 +264,7 @@ uint8_t GPIO_is_locked(gpio_port port, gpio_pin pin)
  *
  * Return 0 upon success and 1 otherwise
  */
-static uint8_t GPIO_chk_inv(gpio_port port, gpio_pin pin)
+uint8_t GPIO_chk_inv(gpio_port port, gpio_pin pin)
 {
 	if (pin > GPIO_PIN15 || port > GPIO_PORTC
 	    || (port == GPIO_PORTC && (pin > 15 || pin < 13)))
