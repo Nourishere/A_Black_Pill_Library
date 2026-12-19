@@ -16,7 +16,7 @@ LIB_NAME := STM32F4
 BUILD ?= debug
 BUILD_DIR := build/$(BUILD)
 
-TOOL_DIR ?= /opt/arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi/bin
+TOOL_DIR ?= /opt/arm-gnu-toolchain-16.2.rel1-x86_64-arm-none-eabi/bin
 CC := $(TOOL_DIR)/arm-none-eabi-gcc
 AR := $(TOOL_DIR)/arm-none-eabi-ar
 
