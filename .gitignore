@@ -11,4 +11,4 @@ build/
 *.swp
 *.c~
 *.h~
-*.json
+external/cpputest/cpputest_build
